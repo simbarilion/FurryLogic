@@ -6,6 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
 from app.models.pet import Pet
+from app.models.reminder import Reminder, ReminderType
+from app.models.vaccination import Vaccination
 
 
 class Event(Base):
@@ -17,7 +19,7 @@ class Event(Base):
     pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id"))
 
     title: Mapped[str]
-    event_type: Mapped[str]  # vaccination, vet_visit, grooming, illness, surgery и т.д.
+    event_type: Mapped[ReminderType]
 
     event_date: Mapped[date]
     description: Mapped[str | None]
@@ -25,4 +27,9 @@ class Event(Base):
     document_url: Mapped[str | None]
     notes: Mapped[str | None]
 
+    vaccination_id: Mapped[int | None] = mapped_column(ForeignKey("vaccinations.id"), nullable=True)
+    reminder_id: Mapped[int | None] = mapped_column(ForeignKey("reminders.id"), nullable=True)
+
     pet: Mapped["Pet"] = relationship(back_populates="events")
+    vaccination: Mapped["Vaccination | None"] = relationship()
+    reminder: Mapped["Reminder | None"] = relationship()
