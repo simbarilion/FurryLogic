@@ -1,13 +1,16 @@
 from datetime import date
 from decimal import Decimal
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import Enum, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.event import Event
-from app.models.pet import Pet
+
+if TYPE_CHECKING:
+    from .event import Event
+    from .pet import Pet
 
 
 class RecordType(StrEnum):
@@ -28,13 +31,15 @@ class HealthRecord(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id"))
-    record_type: Mapped[RecordType]  # visit / illness / treatment / surgery / injury / grooming
+    record_type: Mapped[RecordType] = mapped_column(  # visit / illness / treatment / surgery / injury / grooming
+        Enum(RecordType, name="record_type"), nullable=False
+    )
     title: Mapped[str]
-    description: Mapped[str | None]
-    date: Mapped[date]
-    vet_name: Mapped[str | None]
-    cost: Mapped[Decimal | None]
-    document_url: Mapped[str | None]  # загрузка анализов, рецептов
+    description: Mapped[str | None] = mapped_column(nullable=True, default=None)
+    visit_date: Mapped[date]
+    vet_name: Mapped[str | None] = mapped_column(nullable=True, default=None)
+    cost: Mapped[Decimal | None] = mapped_column(nullable=True, default=None)
+    document_url: Mapped[str | None] = mapped_column(nullable=True, default=None)  # загрузка анализов, рецептов
 
-    pet: Mapped["Pet"] = relationship(back_populates="health_records")
-    event: Mapped["Event | None"] = relationship(back_populates="health_record")
+    pet: Mapped["Pet"] = relationship("Pet", back_populates="health_records")
+    event: Mapped["Event | None"] = relationship("Event", back_populates="health_record")

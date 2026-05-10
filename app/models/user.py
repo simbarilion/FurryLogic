@@ -1,10 +1,13 @@
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.pet import Pet
+
+if TYPE_CHECKING:
+    from .pet import Pet
 
 
 class User(Base):
@@ -19,4 +22,4 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), server_onupdate=func.now())
 
-    pets: Mapped[list["Pet"]] = relationship(back_populates="owner", cascade="all, delete-orphan")
+    pets: Mapped[list["Pet"]] = relationship("Pet", back_populates="owner", cascade="all, delete-orphan")

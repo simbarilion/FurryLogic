@@ -1,12 +1,15 @@
 from datetime import date, datetime
 from enum import StrEnum
+from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey
+from sqlalchemy import Enum, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.event import Event
-from app.models.pet import Pet
+
+if TYPE_CHECKING:
+    from .event import Event
+    from .pet import Pet
 
 
 class ReminderType(StrEnum):
@@ -31,7 +34,9 @@ class Reminder(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id"))
     title: Mapped[str]
-    reminder_type: Mapped[ReminderType] = mapped_column(default=ReminderType.OTHER)
+    reminder_type: Mapped[ReminderType] = mapped_column(
+        Enum(ReminderType, name="gender_type"), default=ReminderType.OTHER, nullable=False
+    )
 
     scheduled_date: Mapped[date]
     repeat_every_days: Mapped[int | None] = mapped_column(nullable=True)  # None = одноразовое
@@ -43,5 +48,5 @@ class Reminder(Base):
     source_id: Mapped[int | None] = mapped_column(nullable=True)  # ID связанной сущности (vaccination_id и т.д.)
     source_type: Mapped[str | None] = mapped_column(nullable=True)  # vaccination, health_record, feeding, weight_log
 
-    pet: Mapped["Pet"] = relationship(back_populates="reminders")
-    events: Mapped[list["Event"]] = relationship(back_populates="reminder")
+    pet: Mapped["Pet"] = relationship("Pet", back_populates="reminders")
+    events: Mapped[list["Event"]] = relationship("Event", back_populates="reminder")

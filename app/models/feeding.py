@@ -1,10 +1,13 @@
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
-from app.models.pet import Pet
+
+if TYPE_CHECKING:
+    from .pet import Pet
 
 
 class FeedingPlan(Base):
@@ -26,4 +29,4 @@ class FeedingPlan(Base):
 
     last_updated: Mapped[datetime] = mapped_column(server_default=func.now())
 
-    pet: Mapped["Pet"] = relationship(back_populates="feeding_plan")
+    pet: Mapped["Pet"] = relationship("Pet", back_populates="feeding_plans")
