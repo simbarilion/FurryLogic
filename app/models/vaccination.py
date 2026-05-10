@@ -24,4 +24,4 @@ class Vaccination(Base):
     document_url: Mapped[str | None]
 
     pet: Mapped["Pet"] = relationship(back_populates="vaccinations")
-    event: Mapped["Event | None"] = relationship(foreign_keys="[Event.vaccination_id]")
+    event: Mapped["Event | None"] = relationship(back_populates="vaccination")

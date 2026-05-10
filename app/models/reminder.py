@@ -5,10 +5,11 @@ from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
+from app.models.event import Event
 from app.models.pet import Pet
 
 
-class ReminderType(str, StrEnum):  # type: ignore[UP042]
+class ReminderType(StrEnum):
     """Варианты типов напоминаний"""
 
     VACCINATION = "vaccination"
@@ -43,3 +44,4 @@ class Reminder(Base):
     source_type: Mapped[str | None] = mapped_column(nullable=True)  # vaccination, health_record, feeding, weight_log
 
     pet: Mapped["Pet"] = relationship(back_populates="reminders")
+    events: Mapped[list["Event"]] = relationship(back_populates="reminder")

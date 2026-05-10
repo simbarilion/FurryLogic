@@ -19,10 +19,11 @@ class FeedingPlan(Base):
     daily_norm_grams: Mapped[int]  # грамм в день (расчётный)
     package_size_grams: Mapped[int]  # вес одного мешка/упаковки
     current_stock_grams: Mapped[int] = mapped_column(default=0)
-    last_updated: Mapped[datetime] = mapped_column(server_default=func.now())
 
     # Расчётные поля (обновляются через сервис)
     days_left: Mapped[int | None] = mapped_column(nullable=True)  # дней до конца
     next_purchase_date: Mapped[date | None] = mapped_column(nullable=True)
+
+    last_updated: Mapped[datetime] = mapped_column(server_default=func.now())
 
     pet: Mapped["Pet"] = relationship(back_populates="feeding_plan")

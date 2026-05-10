@@ -1,4 +1,5 @@
 from datetime import date
+from enum import StrEnum
 
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -13,6 +14,13 @@ from app.models.vaccination import Vaccination
 from app.models.weight_log import WeightLog
 
 
+class GenderType(StrEnum):
+    """Выбор пола питомца"""
+
+    MALE = "male"
+    FEMALE = "female"
+
+
 class Pet(Base):
     """Модель питомца"""
 
@@ -21,10 +29,10 @@ class Pet(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     name: Mapped[str]
-    species: Mapped[str]  # cat / dog
+    species: Mapped[str]  # cat / dog и  т.д.
     breed: Mapped[str | None]
     date_of_birth: Mapped[date | None]
-    gender: Mapped[str]  # male / female
+    gender: Mapped[GenderType]
     color: Mapped[str | None]
     microchip_number: Mapped[str | None]
     photo_url: Mapped[str | None]
