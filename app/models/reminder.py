@@ -2,7 +2,7 @@ from datetime import date, datetime
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum, ForeignKey, func
+from sqlalchemy import Enum, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -42,7 +42,7 @@ class Reminder(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id", ondelete="CASCADE"))
-    title: Mapped[str]
+    title: Mapped[str] = mapped_column(String(255))
     reminder_type: Mapped[ReminderType] = mapped_column(
         Enum(ReminderType, name="reminder_type", values_callable=lambda obj: [e.value for e in obj]),
         default=ReminderType.OTHER,

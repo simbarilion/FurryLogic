@@ -3,7 +3,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Enum, ForeignKey, String, Text, func
+from sqlalchemy import Enum, ForeignKey, Numeric, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -38,7 +38,7 @@ class HealthRecord(Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True, default=None)
     visit_date: Mapped[date]
     vet_name: Mapped[str | None] = mapped_column(String(255), nullable=True, default=None)
-    cost: Mapped[Decimal | None] = mapped_column(nullable=True, default=None)
+    cost: Mapped[Decimal | None] = mapped_column(Numeric(10, 2), nullable=True, default=None)
     document_url: Mapped[str | None] = mapped_column(
         String(255), nullable=True, default=None
     )  # загрузка анализов, рецептов
