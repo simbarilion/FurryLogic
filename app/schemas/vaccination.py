@@ -25,8 +25,10 @@ class VaccinationRead(VaccinationBase):
 
 
 class VaccinationUpdate(BaseModel):
-    pass
-
-
-class VaccinationDelete(VaccinationBase):
-    id: int
+    vaccine_name: str | None = None
+    date_given: date | None = None
+    next_date: date | None = None
+    batch_number: str | None = None
+    vet_clinic: str | None = None
+    notes: str | None = None
+    document_url: str | None = None

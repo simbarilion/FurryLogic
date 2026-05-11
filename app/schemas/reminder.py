@@ -28,8 +28,8 @@ class ReminderRead(ReminderBase):
 
 
 class ReminderUpdate(BaseModel):
-    pet_id: int
-
-
-class ReminderDelete(ReminderBase):
-    id: int
+    title: str | None = None
+    reminder_type: ReminderType | None = None
+    scheduled_date: date | None = None
+    repeat_every_days: int | None = None
+    is_active: bool | None = None

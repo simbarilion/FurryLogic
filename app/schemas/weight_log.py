@@ -8,11 +8,11 @@ class WeightLogBase(BaseModel):
     logged_at: date
 
 
-class WeightLogCreate(BaseModel):
+class WeightLogCreate(WeightLogBase):
     pet_id: int
 
 
-class WeightLogRead(BaseModel):
+class WeightLogRead(WeightLogBase):
     id: int
     pet_id: int
     created_at: datetime
@@ -21,8 +21,5 @@ class WeightLogRead(BaseModel):
 
 
 class WeightLogUpdate(BaseModel):
-    pass
-
-
-class WeightLogDelete(BaseModel):
-    id: int
+    weight: float
+    logged_at: date

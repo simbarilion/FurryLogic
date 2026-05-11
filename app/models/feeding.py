@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey, func
+from sqlalchemy import ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
@@ -16,9 +16,9 @@ class FeedingPlan(Base):
     __tablename__ = "feeding_plans"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id"), unique=True)  # один план на питомца
-    feed_brand: Mapped[str]
-    feed_name: Mapped[str]
+    pet_id: Mapped[int] = mapped_column(ForeignKey("pets.id", ondelete="CASCADE"), unique=True)  # один план на питомца
+    feed_brand: Mapped[str] = mapped_column(String(255))
+    feed_name: Mapped[str] = mapped_column(String(255))
     daily_norm_grams: Mapped[int]  # грамм в день (расчётный)
     package_size_grams: Mapped[int]  # вес одного мешка/упаковки
     current_stock_grams: Mapped[int] = mapped_column(default=0)
@@ -29,4 +29,4 @@ class FeedingPlan(Base):
 
     last_updated: Mapped[datetime] = mapped_column(server_default=func.now())
 
-    pet: Mapped["Pet"] = relationship("Pet", back_populates="feeding_plans")
+    pet: Mapped["Pet"] = relationship("Pet", back_populates="feeding_plan")

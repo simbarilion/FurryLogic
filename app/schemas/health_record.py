@@ -27,8 +27,10 @@ class HealthRecordRead(HealthRecordBase):
 
 
 class HealthRecordUpdate(BaseModel):
-    pass
-
-
-class HealthRecordDelete(HealthRecordBase):
-    id: int
+    record_type: RecordType
+    title: str
+    description: str | None = None
+    visit_date: date
+    vet_name: str | None = None
+    cost: float | None = None
+    document_url: str | None = None

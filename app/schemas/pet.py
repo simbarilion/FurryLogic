@@ -28,8 +28,11 @@ class PetRead(PetBase):
 
 
 class PetUpdate(BaseModel):
-    pass
-
-
-class PetDelete(PetBase):
-    id: int
+    name: str | None = None
+    species: str | None = None
+    breed: str | None = None
+    date_of_birth: date | None = None
+    gender: GenderType | None = None
+    color: str | None = None
+    microchip_number: str | None = None
+    photo_url: str | None = None

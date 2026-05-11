@@ -26,8 +26,8 @@ class FeedingPlanRead(FeedingPlanBase):
 
 
 class FeedingPlanUpdate(BaseModel):
-    pass
-
-
-class FeedingPlanDelete(FeedingPlanBase):
-    id: int
+    feed_brand: str | None = None
+    feed_name: str | None = None
+    daily_norm_grams: int | None = None
+    package_size_grams: int | None = None
+    current_stock_grams: int | None = None
