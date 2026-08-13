@@ -1,6 +1,3 @@
-from collections.abc import AsyncGenerator
-from typing import Any
-
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
@@ -28,21 +25,7 @@ AsyncSessionLocal = async_sessionmaker(  # создание фабрики ас�
 )
 
 
-async def get_db() -> AsyncGenerator[AsyncSession | Any, Any]:
+async def get_db():
     """Зависимость для инъекции сессии в роутеры"""
     async with AsyncSessionLocal() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
-
-
-async def get_test_db() -> AsyncGenerator[AsyncSession | Any, Any]:
-    """Создает сессию для тестов (с тестовой базой данных)"""
-    test_engine = create_async_engine(settings.TEST_DATABASE_URL, echo=False)
-    test_session = async_sessionmaker(bind=test_engine, class_=AsyncSession, expire_on_commit=False)
-    async with test_session() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
+        yield session
